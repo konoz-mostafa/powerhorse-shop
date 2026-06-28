@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { AppContext } from '../../context/AppContext';
 import { useNavigate } from 'react-router-dom';
-// ضيفنا أيقونات Plus و Minus للتحكم في الكمية
 import { ShoppingBag, ArrowRight, Trash2, Plus, Minus } from 'lucide-react'; 
 import './Customer.css';
 
@@ -16,27 +15,22 @@ const Cart = () => {
     setCart(cart.filter(item => item.id !== id));
   };
 
-  // دالة لزيادة الكمية (لو حابة تضيفيها بالمرة)
   const increaseQty = (id) => {
     setCart(cart.map(item => 
       item.id === id ? { ...item, qty: item.qty + 1 } : item
     ));
   };
 
-  // الدالة المطلوبة: لتقليل الكمية
   const decreaseQty = (id) => {
     setCart(cart.map(item => {
       if (item.id === id) {
-        // لو الكمية أكبر من 1 نقصيها
         if (item.qty > 1) {
           return { ...item, qty: item.qty - 1 };
         }
-        // لو الكمية 1 والعميل نقص، يفضل نمسح المنتج أو سيبيه زي ما هو
-        // هنا هنسيبه يمسح المنتج كنوع من السهولة، لو مش حابه امسحي سطر الـ removeItem واستبدليه بـ return item
-        removeItem(id); 
+               removeItem(id); 
       }
       return item;
-    }).filter(Boolean)); // الفلتر هنا للتأكد من تحديث الـ state بشكل سليم
+    }).filter(Boolean)); 
   };
 
   return (
@@ -69,7 +63,6 @@ const Cart = () => {
                 <tr key={item.id} className="cart-table-row">
                   <td className="cart-item-name">{item.name}</td>
                   
-                  {/* تعديل مكان الكمية لإضافة أزرار التحكم */}
                   <td className="cart-item-qty">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <button 

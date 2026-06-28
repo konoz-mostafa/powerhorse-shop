@@ -1,8 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AppProvider } from './context/AppContext'; // استدعاء الـ Context لإدارة البيانات
+import { AppProvider } from './context/AppContext'; 
 
-// استدعاء صفحة اللوجين الجديدة (تأكد من كتابة المسار الصحيح لملف اللوجين عندك)
 import Login from './pages/Admin/Login'; 
 
 // الـ Admin Components
@@ -17,9 +16,9 @@ import Home from './pages/Customer/Home';
 import Cart from './pages/Customer/Cart';
 import Checkout from './pages/Customer/Checkout';
 
-import './pages/Admin/Admin.css'; // استدعاء ملف الفانيلا الرئيسي للأدمن
+import './pages/Admin/Admin.css'; 
 
-// صفحة الـ Mails منسقة بالفانيلا لحين فصلها بالكامل لاحقاً
+
 const AdminMails = () => (
   <div className="orders-page">
     <h1 className="page-title">Mails & Notifications</h1>
@@ -31,14 +30,14 @@ const AdminMails = () => (
   </div>
 );
 
-// الـ Layout الموحد للأدمن باستخدام كلاسات الـ Vanilla CSS
+
 const AdminLayout = ({ children }) => {
   return (
     <div className="admin-layout">
-      {/* القائمة الجانبية الثابتة */}
+
       <AdminSidebar />
       
-      {/* محتوى الصفحة الذي يظهر بجانب السايد بار */}
+
       <div className="admin-content">
         {children}
       </div>
@@ -55,18 +54,18 @@ function App() {
       
       <Router>
         <Routes>
-          {/* التوجيه التلقائي للموقع: العميل يفتح المتجر أول ما يدخل */}
+          
           <Route path="/" element={<Navigate to="/shop" replace />} />
 
-          {/* مسارات العميل (المتجر والسلة) لافينهم بـ CustomerLayout المخصص لهم */}
+          
           <Route path="/shop" element={<CustomerLayout><Home /></CustomerLayout>} />
           <Route path="/cart" element={<CustomerLayout><Cart /></CustomerLayout>} />
           <Route path="/checkout" element={<CustomerLayout><Checkout /></CustomerLayout>} />
           
-          {/* مسار صفحة لوجين الأدمن (منفصل وبدون أي Layout عشان ياخد الشاشة كلها) */}
+         
           <Route path="/login" element={<Login />} />
 
-          {/* مسارات لوحة تحكم الأدمن الشغالة بالكامل فانيلا */}
+         
           <Route path="/admin/dashboard" element={<AdminLayout><AdminDashboard /></AdminLayout>} />
           <Route path="/admin/products" element={<AdminLayout><ManageProducts /></AdminLayout>} />
           <Route path="/admin/orders" element={<AdminLayout><AdminOrders /></AdminLayout>} />

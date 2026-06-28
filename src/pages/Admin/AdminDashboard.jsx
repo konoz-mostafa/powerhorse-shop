@@ -3,7 +3,6 @@ import { LayoutDashboard, Package, ClipboardList, Mail } from 'lucide-react';
 import './Admin.css';
 
 const AdminDashboard = () => {
-  // بيانات وهمية سريعة لعرض الإحصائيات والإيميلات المكتوبة في ورق النوتس
   const stats = {
     totalProducts: 2,
     activeOrders: 1,
@@ -24,7 +23,6 @@ const AdminDashboard = () => {
         </h1>
       </div>
 
-      {/* شبكة الإحصائيات الملونة برووح البراند */}
       <div className="stats-grid">
         <div className="stat-card dark">
           <h3>Total Products</h3>

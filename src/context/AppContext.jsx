@@ -30,7 +30,7 @@ export const AppProvider = ({ children }) => {
       items: cart
     };
     setOrders([newOrder, ...orders]);
-    setCart([]); // تصفير السلة بعد الشراء
+    setCart([]);
   };
 
   return (

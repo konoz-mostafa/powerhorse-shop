@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { initialOrders } from '../../data/adminMockData';
 import { ClipboardList, XCircle, Eye } from 'lucide-react';
-import './Admin.css'; // استدعاء ملف الستايل الفانيلا
+import './Admin.css'; 
 
 const AdminOrders = () => {
   const [orders, setOrders] = useState(initialOrders);

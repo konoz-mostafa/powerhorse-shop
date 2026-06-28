@@ -1,67 +1,70 @@
-/* الألوان والمتغيرات الأساسية */
+/* الألوان والمتغيرات الأساسية المحدثة لـ Light Vintage */
 :root {
-  --bg-dark: #0d0d0d;
-  --bg-light: #f8f9fa;
-  --card-bg: #ffffff;
-  --text-dark: #1a1a1a;
-  --text-light: #ffffff;
-  --text-muted: #6c757d;
-  --brand-yellow: #f5b041;
-  --brand-red: #dc3545;
-  --brand-red-hover: #bd2130;
-  --border-color: #e9ecef;
+  --bg-dark: #e8dec9;        
+  --bg-light: #f4efe2;      
+  --card-bg: #fbf9f3;        
+  --text-dark: #3e3529;      
+  --text-light: #fbf9f3;     
+  --text-muted: #7d6e5a;     
+  --brand-yellow: #c28d38;   
+  --brand-red: #a64432;      
+  --brand-red-hover: #863324;
+  --border-color: #d3c4a8;   
 }
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Georgia', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
   background-color: var(--bg-light);
   color: var(--text-dark);
+  overflow-x: hidden;
 }
 
 * {
   box-sizing: border-box;
 }
-.background-circle{
-    position: fixed;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .12;
-    z-index: -1;
-    pointer-events: none;
+
+
+.background-circle {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(120px); 
+  opacity: 0.08;       
+  z-index: -1;
+  pointer-events: none;
 }
 
-.circle-1{
-    background:#ef4444;
-    top:-120px;
-    left:-120px;
-    animation:move1 18s ease-in-out infinite alternate;
+.circle-1 {
+  background: var(--brand-red);
+  top: -150px;
+  left: -150px;
+  animation: move1 22s ease-in-out infinite alternate;
 }
 
-.circle-2{
-    background:#3b82f6;
-    right:-120px;
-    top:35%;
-    animation:move2 20s ease-in-out infinite alternate;
+.circle-2 {
+  background: var(--brand-yellow);
+  right: -150px;
+  top: 30%;
+  animation: move2 25s ease-in-out infinite alternate;
 }
 
-.circle-3{
-    background:#f97316;
-    bottom:-120px;
-    left:35%;
-    animation:move3 24s ease-in-out infinite alternate;
+
+.circle-3 {
+  background: #4d6e4b; 
+  left: 25%;
+  animation: move3 28s ease-in-out infinite alternate;
 }
 
-@keyframes move1{
-    to{transform:translate(180px,120px);}
+@keyframes move1 {
+  to { transform: translate(140px, 100px); }
 }
 
-@keyframes move2{
-    to{transform:translate(-170px,140px);}
+@keyframes move2 {
+  to { transform: translate(-130px, 110px); }
 }
 
-@keyframes move3{
-    to{transform:translate(120px,-160px);}
+@keyframes move3 {
+  to { transform: translate(100px, -120px); }
 }

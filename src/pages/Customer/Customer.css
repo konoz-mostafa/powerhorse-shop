@@ -1,39 +1,31 @@
-/* ==========================================================================
-   ثيم داكن كلاسيكي عتيق (Vintage Dark Mode Theme) - HorsepowerLAB
-   ========================================================================== */
 
 :root {
-  /* ألوان الخلفيات والنصوص الكلاسيكية */
-  --bg-dark-vintage: #12110f;     /* أسود دافئ داكن جداً مستوحى من الاستوديوهات القديمة */
-  --bg-navbar: rgba(24, 23, 20, 0.92); /* هيدر داكن متناغم مع الخلفية مائل للبني المحروق */
-  --text-cream: #f4ebd0;         /* نصوص أساسية: لون الكريما الدافئ المريح للعين */
-  --text-muted-gold: #bda370;    /* نصوص ثانوية: ذهبي مطفأ عتيق */
+
+  --bg-dark-vintage: #f4efe2;    
+  --bg-navbar: rgba(232, 222, 201, 0.92); 
+  --text-cream: #3e3529;        
+  --text-muted-gold: #7d6e5a;   
+  --vintage-gold: #c28d38;       
+  --vintage-copper: #a64432;     
+  --vintage-green: #4d6e4b;      
+
+  --card-bg: rgba(251, 249, 243, 0.95);
+  --card-border: #d3c4a8;       
+  --input-bg: #fffdec;           
   
-  /* ألوان الهوية الكلاسيكية الدافئة */
-  --vintage-gold: #d4af37;       /* الذهب الكلاسيكي */
-  --vintage-copper: #c36a3b;     /* النحاسي العتيق المحروق للتحذيرات والأزرار الأساسية */
-  --vintage-green: #3d5a45;      /* أخضر زيتي عتيق لصندوق الدفع والمؤشرات الناجحة */
-  
-  /* تأثيرات الكروت والفورم */
-  --card-bg: rgba(29, 27, 24, 0.95); /* كروت داكنة دافئة متباينة برقة مع الخلفية */
-  --card-border: rgba(189, 163, 112, 0.2); /* حدود ذهبية مطفأة بنسبة شفافية عالية */
-  --input-bg: #1a1916;           
-  
-  /* ظلال كلاسيكية ناعمة (Sepia & Amber Glow) */
-  --vintage-glow-soft: 0 10px 30px rgba(189, 163, 112, 0.04); 
-  --vintage-glow-heavy: 0 15px 35px rgba(212, 175, 55, 0.12); 
+  --vintage-glow-soft: 0 4px 15px rgba(62, 53, 41, 0.05);
+  --vintage-glow-heavy: 0 10px 25px rgba(62, 53, 41, 0.08); 
 }
 
 body {
   background: var(--bg-dark-vintage);
   color: var(--text-cream);
-  font-family: 'Georgia', 'Segoe UI', serif; /* استخدام خط سيريف كلاسيكي */
+  font-family: 'Georgia', 'Segoe UI', serif; 
   margin: 0;
   overflow-x: hidden;
   position: relative;
 }
 
-/* تأثير الإضاءة الكلاسيكية الخافتة في الخلفية (Warm Amber Overlay) */
 body::before,
 body::after {
   content: "";
@@ -44,10 +36,10 @@ body::after {
   filter: blur(120px);
   z-index: -1;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.12; 
 }
 
-/* توهج نحاسي خافت أعلى اليسار */
+
 body::before {
   background: var(--vintage-copper);
   top: -200px;
@@ -55,7 +47,7 @@ body::before {
   animation: vintageFloatOne 25s ease-in-out infinite alternate;
 }
 
-/* توهج ذهبي خافت أسفل اليمين */
+
 body::after {
   background: var(--vintage-gold);
   bottom: -200px;
@@ -73,9 +65,7 @@ body::after {
   100% { transform: translate(-100px, -80px); }
 }
 
-/* ==========================================================================
-   1. الـ Navbar (الهيدر الكلاسيكي)
-   ========================================================================== */
+
 .customer-navbar {
   display: flex;
   justify-content: space-between;
@@ -85,7 +75,7 @@ body::after {
   padding: 18px 40px;
   margin: 25px auto;
   max-width: 1200px;
-  border-radius: 4px; /* زوايا حادة ومستقيمة تتماشى مع الستايل العتيق */
+  border-radius: 4px; 
   border: 1px solid var(--card-border);
   position: relative;
   z-index: 10;
@@ -103,7 +93,7 @@ body::after {
   width: 55px;
   height: 55px;
   object-fit: contain;
-  filter: sepia(0.6) brightness(0.9); /* إعطاء اللوجو طابع قديم */
+  filter: sepia(0.3) contrast(110%);
 }
 
 .navbar-brand-text {
@@ -119,7 +109,7 @@ body::after {
 
 .logo-link:hover .navbar-brand-text {
   color: var(--vintage-gold);
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  text-shadow: 0 0 8px rgba(194, 141, 56, 0.2);
 }
 
 .nav-links {
@@ -147,7 +137,7 @@ body::after {
   align-items: center;
   gap: 8px;
   position: relative;
-  background: rgba(26, 25, 22, 0.8);
+  background: rgba(251, 249, 243, 0.8);
   padding: 8px 18px;
   border-radius: 4px;
   border: 1px solid var(--card-border);
@@ -156,7 +146,7 @@ body::after {
 
 .cart-link:hover {
   border-color: var(--vintage-gold);
-  background: rgba(212, 175, 55, 0.05);
+  background: rgba(194, 141, 56, 0.05);
   box-shadow: var(--vintage-glow-soft);
 }
 
@@ -170,7 +160,7 @@ body::after {
 
 .cart-count {
   background: var(--vintage-copper);
-  color: var(--text-cream);
+  color: #fbf9f3; 
   font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 7px;
@@ -178,7 +168,7 @@ body::after {
   position: absolute;
   top: -8px;
   right: -8px;
-  box-shadow: 0 3px 8px rgba(195, 106, 59, 0.3);
+  box-shadow: 0 3px 8px rgba(166, 68, 50, 0.2);
 }
 
 .customer-container {
@@ -190,9 +180,6 @@ body::after {
   box-sizing: border-box;
 }
 
-/* ==========================================================================
-   2. شبكة المنتجات وكروت العرض (Vintage Cards)
-   ========================================================================== */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -224,7 +211,7 @@ body::after {
   height: 220px;
   overflow: hidden;
   position: relative;
-  background: #1a1916; 
+  background: #fffdec; 
   border-bottom: 1px solid var(--card-border);
 }
 
@@ -232,7 +219,7 @@ body::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(15%) sepia(10%) contrast(105%); /* فلتر خفيف ليعطي طابع الصور الكلاسيكية القديمة */
+  filter: sepia(15%) contrast(100%); 
   transition: transform 0.6s ease;
 }
 
@@ -268,7 +255,7 @@ body::after {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  border-top: 1px solid rgba(189, 163, 112, 0.15);
+  border-top: 1px solid rgba(13, 110, 253, 0.08);
   padding-top: 15px;
 }
 
@@ -300,17 +287,14 @@ body::after {
 
 .btn-add-to-cart:hover {
   background: var(--vintage-gold); 
-  color: #12110f;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2); 
+  color: #fbf9f3;
+  box-shadow: 0 4px 15px rgba(194, 141, 56, 0.15); 
 }
 
 .btn-add-to-cart:active {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   3. صفحة سلة المشتريات (Shopping Cart)
-   ========================================================================== */
 .cart-main-title {
   display: flex;
   align-items: center;
@@ -320,7 +304,7 @@ body::after {
   font-weight: 600;
   color: var(--text-cream);
   font-family: 'Georgia', serif;
-  border-bottom: 1px solid rgba(189, 163, 112, 0.2);
+  border-bottom: 1px solid var(--card-border);
   padding-bottom: 15px;
 }
 
@@ -365,7 +349,7 @@ body::after {
 }
 
 .cart-data-table th {
-  background: rgba(189, 163, 112, 0.08); 
+  background: rgba(232, 222, 201, 0.5); 
   color: var(--text-cream);
   padding: 16px;
   font-weight: 600;
@@ -376,7 +360,7 @@ body::after {
 
 .cart-data-table td {
   padding: 20px 16px;
-  border-bottom: 1px solid rgba(189, 163, 112, 0.1);
+  border-bottom: 1px solid rgba(189, 163, 112, 0.15);
   color: var(--text-cream);
 }
 
@@ -385,7 +369,7 @@ body::after {
 }
 
 .cart-table-row:hover {
-  background-color: rgba(189, 163, 112, 0.03); 
+  background-color: rgba(189, 163, 112, 0.04); 
 }
 
 .cart-item-name {
@@ -408,7 +392,7 @@ body::after {
 .btn-remove-item {
   background: none;
   border: none;
-  color: #d96a6a;
+  color: #a64432;
   cursor: pointer;
   padding: 6px;
   border-radius: 4px;
@@ -419,8 +403,8 @@ body::after {
 }
 
 .btn-remove-item:hover {
-  background: rgba(217, 106, 106, 0.1);
-  color: #ff8a8a;
+  background: rgba(166, 68, 50, 0.08);
+  color: #863324;
 }
 
 .cart-summary-footer {
@@ -428,7 +412,7 @@ body::after {
   justify-content: space-between;
   align-items: center;
   margin-top: 30px;
-  border-top: 1px solid rgba(189, 163, 112, 0.2);
+  border-top: 1px solid var(--card-border);
   padding-top: 25px;
 }
 
@@ -453,7 +437,7 @@ body::after {
   justify-content: center;
   gap: 10px;
   background: var(--vintage-copper);
-  color: var(--text-cream);
+  color: #fbf9f3;
   border: none;
   padding: 14px 30px;
   border-radius: 4px;
@@ -466,14 +450,11 @@ body::after {
 }
 
 .btn-checkout-proceed:hover {
-  background: #ad572e;
+  background: var(--brand-red-hover, #863324);
   transform: translateX(3px); 
-  box-shadow: 0 4px 15px rgba(195, 106, 59, 0.25);
+  box-shadow: 0 4px 15px rgba(166, 68, 50, 0.15);
 }
 
-/* ==========================================================================
-   4. صفحة فورم إتمام الطلب (Checkout Page)
-   ========================================================================== */
 .checkout-page-wrapper {
   max-width: 600px !important;
   margin: 0 auto;
@@ -533,7 +514,7 @@ body::after {
 }
 
 .form-summary-box-dark {
-  background: rgba(189, 163, 112, 0.05);
+  background: rgba(194, 141, 56, 0.04);
   padding: 16px 20px;
   border-radius: 4px;
   display: flex;
@@ -565,7 +546,7 @@ body::after {
 
 .form-input-dark {
   background: var(--input-bg);
-  border: 1px solid rgba(189, 163, 112, 0.3);
+  border: 1px solid var(--card-border);
   color: var(--text-cream);
   padding: 14px 16px;
   border-radius: 4px;
@@ -576,14 +557,14 @@ body::after {
 }
 
 .form-input-dark::placeholder {
-  color: rgba(244, 235, 208, 0.4);
+  color: rgba(62, 53, 41, 0.4); 
 }
 
 .form-input-dark:focus {
   outline: none;
   border-color: var(--vintage-gold);
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
-  background: #1f1e1a;
+  box-shadow: 0 0 10px rgba(194, 141, 56, 0.08);
+  background: #fffdec;
 }
 
 .form-row {
@@ -593,12 +574,12 @@ body::after {
 }
 
 .payment-box-neon {
-  background: rgba(61, 90, 69, 0.1);
+  background: rgba(77, 110, 75, 0.08); 
   border: 1px solid var(--vintage-green);
   padding: 16px;
   border-radius: 4px;
   font-weight: 600;
-  color: #8bb395;
+  color: var(--vintage-green);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -612,7 +593,7 @@ body::after {
 }
 
 .success-check {
-  color: #8bb395;
+  color: var(--vintage-green);
 }
 
 .form-submit-btn-dark {
@@ -620,7 +601,7 @@ body::after {
   justify-content: center;
   align-items: center;
   background: var(--vintage-gold);
-  color: #12110f;
+  color: #fbf9f3;
   border: none;
   padding: 16px;
   border-radius: 4px;
@@ -634,17 +615,14 @@ body::after {
 }
 
 .form-submit-btn-dark:hover {
-  background: #f1cf5d;
-  box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+  background: #ad7c2e;
+  box-shadow: 0 5px 20px rgba(194, 141, 56, 0.2);
 }
 
 .form-submit-btn-dark:active {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   5. شاشات الميديا (Responsive Design)
-   ========================================================================== */
 
 @media (max-width: 768px) {
   .customer-navbar {

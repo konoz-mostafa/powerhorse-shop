@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // استيراد الـ hook الخاص بالتوجيه
+import { useNavigate } from 'react-router-dom'; 
 import './Login.css';
 
 export default function Login() {
@@ -7,15 +7,13 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   
-  const navigate = useNavigate(); // تعريف دالة التنقل
+  const navigate = useNavigate(); 
 
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // هنا يتم التحقق من الحساب (منطق الـ Authentication)
     console.log({ email, password, rememberMe });
 
-    // بعد نجاح التحقق، يتم التوجيه إلى الداشبورد فوراً
     navigate('/admin/dashboard');
   };
 
@@ -63,7 +61,6 @@ export default function Login() {
             </label> */}
           </div>
 
-          {/* عند الضغط على هذا الزر يقوم بعمل Submit للـ Form ويشغل دالة handleSubmit */}
           <button type="submit" className="btn-submit">
             VERIFY CREDENTIALS
           </button>

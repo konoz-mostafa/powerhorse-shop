@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { LayoutDashboard, ShoppingBag, ListOrdered, Mail } from 'lucide-react';
-import '../pages/Admin/Admin.css'; // استدعاء ملف الستاين
+import '../pages/Admin/Admin.css'; 
 
 const AdminSidebar = () => {
   return (

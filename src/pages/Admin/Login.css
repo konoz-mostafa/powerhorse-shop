@@ -26,12 +26,12 @@
 /* رأس البطاقة */
 .login-header {
   text-align: center;
-  border-bottom: 2px dashed var(--border-color); /* خط منقّط كلاسيكي */
+  border-bottom: 2px dashed var(--border-color); 
   padding-bottom: 20px;
 }
 
 .login-header h2 {
-  color: var(--brand-red); /* الأحمر القرميدي */
+  color: var(--brand-red); 
   font-size: 1.6rem;
   font-weight: 900;
   letter-spacing: 2px;
@@ -70,7 +70,7 @@
 
 /* الحقول المدخلة */
 .input-group input {
-  background-color: #fffdec; /* لون حقول متناسق مع الورق */
+  background-color: #fffdec; 
   border: 1px solid var(--border-color);
   color: var(--text-dark);
   padding: 12px 15px;
@@ -85,7 +85,7 @@
   box-shadow: 0 0 0 3px rgba(194, 141, 56, 0.1);
 }
 
-/* خيارات التذكر ونسيان كلمة السر */
+
 .login-options {
   display: flex;
   justify-content: space-between;
@@ -102,7 +102,6 @@
   user-select: none;
 }
 
-/* ستايل مخصص للـ Checkbox يتماشى مع المظهر */
 .remember-me input[type="checkbox"] {
   accent-color: var(--brand-yellow);
   cursor: pointer;
