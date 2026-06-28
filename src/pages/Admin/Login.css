@@ -1,0 +1,166 @@
+/* مظهر حاوية صفحة اللوجين بالكامل */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-light); /* لون الورق المعتق الفاتح */
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* بطاقة تسجيل الدخول الأساسية */
+.login-card {
+  background: var(--card-bg); /* لون ورق أفتح ليبرز */
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  border-radius: 4px; /* حواف حادة متناسقة مع الفينتاج */
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px rgba(62, 53, 41, 0.08); /* ظلال ترابية ناعمة */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* رأس البطاقة */
+.login-header {
+  text-align: center;
+  border-bottom: 2px dashed var(--border-color); /* خط منقّط كلاسيكي */
+  padding-bottom: 20px;
+}
+
+.login-header h2 {
+  color: var(--brand-red); /* الأحمر القرميدي */
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-style: italic;
+  margin: 0 0 5px 0;
+  font-family: 'Georgia', serif;
+}
+
+.login-header p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* هيكلية الفورم الداخلي */
+.login-form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* الحقول المدخلة */
+.input-group input {
+  background-color: #fffdec; /* لون حقول متناسق مع الورق */
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  padding: 12px 15px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--brand-yellow);
+  box-shadow: 0 0 0 3px rgba(194, 141, 56, 0.1);
+}
+
+/* خيارات التذكر ونسيان كلمة السر */
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ستايل مخصص للـ Checkbox يتماشى مع المظهر */
+.remember-me input[type="checkbox"] {
+  accent-color: var(--brand-yellow);
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: var(--brand-yellow);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: var(--brand-yellow-hover);
+  text-decoration: underline;
+}
+
+/* زر الدخول */
+.btn-submit {
+  background-color: var(--brand-green); /* أخضر زيتوني للموافقة والدخول */
+  color: var(--text-light);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: 0 3px 6px rgba(62, 53, 41, 0.1);
+}
+
+.btn-submit:hover {
+  background-color: var(--brand-green-hover);
+}
+
+/* تذييل البطاقة */
+.login-footer {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   Responsive Control (التجاوب مع الهواتف)
+   ========================================== */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    box-shadow: none; /* إلغاء الظل على الشاشات الصغيرة جداً لتبدو مسطحة وأنيقة */
+    border: none;     /* تندمج مع الخلفية لتوفير مساحة */
+    background: transparent;
+  }
+  
+  .login-container {
+    background-color: var(--card-bg); /* عكس الخلفية على الموبايل لتوفير تباين */
+  }
+}
